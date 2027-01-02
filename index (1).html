@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b31">
+  <meta name="description" content="Homenagens do Terceirão 2026 — The Last Dance.">
+  <title>Terceirão 2026 | The Last Dance</title>
+  <style>
+    :root {
+      --navy: #101b31;
+      --navy2: #172641;
+      --silver: #c5ccd6;
+      --silver2: #e8ebef;
+      --white: #fbfcfe;
+      --muted: #aeb8c8;
+      --line: rgba(210,220,235,.19);
+      --shadow: 0 22px 70px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--white);
+      background:
+        radial-gradient(ellipse at 15% 5%, rgba(115,139,175,.16), transparent 35%),
+        radial-gradient(ellipse at 90% 35%, rgba(192,202,218,.09), transparent 30%),
+        var(--navy);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    header { min-height: 470px; display: grid; place-items: center; text-align: center; padding: 76px 0 62px; position: relative; overflow: hidden; }
+    header::before, header::after { content:""; position:absolute; width:340px; height:340px; border:1px solid rgba(220,228,240,.13); border-radius:50%; }
+    header::before { top:-220px; left:-110px; }
+    header::after { bottom:-255px; right:-80px; width:430px; height:430px; }
+    .eyebrow { color:var(--silver); letter-spacing:.28em; text-transform:uppercase; font-size:.72rem; font-weight:700; }
+    h1 { margin:18px 0 0; font-size:clamp(2.7rem, 8vw, 5.7rem); line-height:.98; letter-spacing:-.055em; font-weight:800; }
+    h1 span { display:block; color:var(--silver); font-weight:300; font-size:.53em; letter-spacing:.24em; margin-top:22px; }
+    .hero-line { width:76px; height:1px; background:var(--silver); margin:28px auto 22px; }
+    .intro { max-width:620px; margin:0 auto; color:#d1d8e2; font-size:1.02rem; }
+    .scroll-note { margin-top:28px; color:var(--muted); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; }
+    nav { position:sticky; top:0; z-index:10; background:rgba(13,24,43,.91); backdrop-filter:blur(16px); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .nav-inner { display:flex; gap:8px; padding:12px 0; overflow-x:auto; scrollbar-width:thin; }
+    .tab { flex:0 0 auto; border:1px solid transparent; background:transparent; color:#c4ccda; border-radius:999px; padding:9px 15px; font:inherit; font-size:.83rem; cursor:pointer; transition:.2s; }
+    .tab:hover { color:white; border-color:var(--line); }
+    .tab.active { color:var(--navy); background:var(--silver2); font-weight:700; }
+    main { padding:62px 0 86px; min-height:420px; }
+    .section-head { margin-bottom:30px; }
+    .kicker { color:var(--silver); font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; font-weight:700; }
+    h2 { margin:8px 0 10px; font-size:clamp(1.8rem,4vw,2.8rem); line-height:1.12; letter-spacing:-.035em; }
+    .section-sub { color:var(--muted); margin:0; max-width:680px; }
+    .message { background:linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025)); border:1px solid var(--line); border-radius:22px; padding:clamp(22px,4vw,42px); box-shadow:var(--shadow); }
+    .message p { margin:0 0 20px; color:#e4e9f0; font-size:1.12rem; line-height:1.9; }
+    .message p:last-of-type { margin-bottom:0; }
+    .message strong { color:#fff; }
+    .signature { border-top:1px solid var(--line); margin-top:30px; padding-top:22px; color:var(--silver); }
+    .signature b { display:block; color:#fff; margin-top:4px; letter-spacing:.04em; }
+    .home-note { margin-top:25px; padding:22px 24px; border-left:2px solid var(--silver); color:#d5dce6; background:rgba(255,255,255,.035); border-radius:0 14px 14px 0; }
+    footer { border-top:1px solid var(--line); padding:30px 0 42px; text-align:center; color:var(--muted); font-size:.8rem; }
+    footer strong { display:block; color:var(--silver); letter-spacing:.18em; margin-bottom:5px; }
+    .hidden { display:none; }
+    @media (max-width:600px) {
+      header { min-height:420px; padding:64px 0 50px; }
+      .wrap { width:min(100% - 28px, 1080px); }
+      main { padding:42px 0 64px; }
+      .message { border-radius:17px; }
+      .message p { font-size:1.06rem; line-height:1.85; }
+      .tab { padding:8px 12px; font-size:.78rem; }
+    }
+
+    /* Quando o acesso vier de um QR Code, mostrar somente a área correspondente. */
+    body.qr-mode nav { display:none; }
+    body.qr-mode .page { display:none; }
+    body.qr-mode .page.area-active { display:block; }
+    body.qr-mode .home-note { display:none; }
+    body.qr-mode main { padding-top:52px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Uma história, muitas lembranças</div>
+      <h1>TERCEIRÃO <span>THE LAST DANCE</span></h1>
+      <div class="hero-line"></div>
+      <p class="intro">Algumas pessoas fizeram parte da nossa rotina de um jeito tão especial que merecem continuar presentes na nossa história. Este espaço é uma forma de agradecer por tudo que vivemos e por cada pessoa que caminhou ao nosso lado.</p>
+      <div class="scroll-note">Escolha uma homenagem abaixo</div>
+    </div>
+  </header>
+
+  <nav aria-label="Homenagens">
+    <div class="wrap nav-inner">
+      <button class="tab active" data-page="professores">Professores</button>
+      <button class="tab" data-page="gestao">Gestão e secretaria</button>
+      <button class="tab" data-page="porteiros">Porteiros</button>
+      <button class="tab" data-page="apoio">Equipe de apoio</button>
+      <button class="tab" data-page="joelma">Tia Joelma</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="professores" class="page">
+      <div class="section-head"><div class="kicker">Nossa gratidão</div><h2>Aos nossos professores</h2><p class="section-sub">Por cada aula, conselho, cobrança e lembrança que levaremos conosco.</p></div>
+      <article class="message">
+        <p>Chegou a hora de agradecer àqueles que fizeram parte da nossa caminhada e que, de tantas maneiras, ajudaram a construir nossa história no ensino médio. Sabemos que nem sempre fomos as turmas mais fáceis de lidar, que muitas vezes o barulho e a bagunça falaram mais alto que a vontade de estudar, mas também sabemos que tivemos professores que nunca deixaram de acreditar na gente e de tentar nos mostrar que éramos capazes de ir mais longe.</p>
+        <p>À professora <strong>Denise</strong>, agradecemos pelo carinho e por compartilhar conosco sua maneira de ensinar, mesmo nas poucas oportunidades que tivemos de estar juntos. À professora <strong>Fátima</strong>, nosso obrigado pelas aulas de Português, pelo apoio na preparação para a redação do ENEM e por todas as cobranças, mesmo quando a nossa bagunça não deixava a senhora dar aula como gostaria. Ao nosso <strong>Anderson</strong>, o famoso <strong>Já Sinto</strong>, ficam as lembranças das aulas práticas na quadra e do seu jeito brincalhão que sempre trouxe alegria para as turmas. À professora <strong>Jeice</strong>, agradecemos pelas aulas de História e por nos fazer lembrar de Getúlio Vargas até quando já não queríamos mais ouvir falar dele! Kakakak. E à professora <strong>Sônia</strong>, mesmo com o pouco tempo que tivemos juntos, agradecemos por compartilhar sua experiência e fazer parte dessa etapa.</p>
+        <p>Ao nosso querido <strong>Michel Fofinho</strong>, obrigado pelo carinho, pelo apoio e pela maneira tão especial com que sempre tratou a gente. À professora <strong>Samanta</strong>, agradecemos por toda ajuda, pelas risadas e até por aquela sexta-feira do trote em que não deixamos a senhora dar aula e, no final, nossa brincadeira acabou dando errado! À professora <strong>Cleidiane</strong>, que mesmo não dando mais aulas para nós continua fazendo parte dessa história, obrigado por ter acreditado no nosso potencial e por todo o carinho durante sua passagem pelas turmas.</p>
+        <p>Ao nosso famoso <strong>Teacher Black</strong>, nosso padrinho, fica um agradecimento especial por tantas aulas de Matemática e por tudo que nos ensinou para além dos números. Nunca vamos esquecer suas contagens regressivas para o ENEM, os treinos de tabuada e aquelas divisões básicas que, mesmo no ensino médio, ainda conseguiam confundir a turma! Kakakak. Obrigado por mostrar que, com esforço e dedicação, podemos alcançar nossos objetivos e que a escola também é um lugar onde construímos amizades e vivemos momentos que levaremos para sempre.</p>
+        <p>À nossa madrinha <strong>Gessica Adrielle</strong>, obrigado por acreditar na gente desde o início e por toda ajuda com a formatura. As 26 questões, os hidrocarbonetos das quintas-feiras e o famoso <strong>“Sem piscar, sem pensar, sem respirar!”</strong> nunca serão esquecidos. E ao nosso padrinho <strong>Gabriel Ângelo</strong>, obrigado por suas aulas cheias de surpresas, pelos mapas mentais e pela inesquecível explicação <strong>“Tudo na biologia tem um significado, Bio significa vida, logia significa estudo... Então BIOLOGIAAA É O ESTUDO DA VIDAAA!”</strong>. Cada um, com seu jeito tão próprio, deixou lembranças que vão continuar conosco por muito tempo.</p>
+        <p>Professores, talvez vocês não tenham ideia de quanto cada gesto, cada conselho e cada incentivo significaram para nós. Entre provas, trabalhos, brincadeiras e cobranças, aprendemos muito mais do que os conteúdos de cada disciplina. Aprendemos com as pessoas que estavam à nossa frente todos os dias e que, mesmo diante das nossas dificuldades, continuaram tentando nos ensinar e nos preparar para o que vem depois da escola.</p>
+        <p>Agora os caminhos começam a mudar e aquela rotina de encontrar vocês pelos corredores e entrar na sala para mais uma aula vai ficando para trás. Vamos sentir falta até das cobranças que tantas vezes nos faziam reclamar, porque hoje sabemos que tudo isso também fez parte de uma fase que não vai se repetir.</p>
+        <p><strong>Obrigado por cada ensinamento, pela paciência, pelo carinho e por não desistirem da gente. Levaremos um pouco de cada um em nossa história e esperamos que também guardem com carinho a lembrança dessas turmas que, do seu próprio jeito, nunca serão esquecidas.</strong></p>
+        <div class="signature">Com carinho e gratidão,<b>Terceirão 2026</b></div>
+      </article>
+    </section>
+
+    <section id="gestao" class="page hidden">
+      <div class="section-head"><div class="kicker">Quem também fez parte</div><h2>À nossa gestão e secretaria</h2><p class="section-sub">Por todo apoio, parceria, paciência e por fazerem parte dos nossos dias na escola.</p></div>
+      <article class="message">
+        <p>Nem tudo que vivemos no ensino médio aconteceu dentro da sala de aula. Boa parte das nossas histórias também passou pela direção, pela secretaria e por aqueles momentos em que precisávamos resolver alguma coisa na escola.</p>
+        <p>À nossa diretora <strong>Celene Rocha</strong>, a nossa Linda, fica o nosso agradecimento por ter feito parte dessa caminhada. Sabemos que estar à frente de uma escola exige muita responsabilidade e que nem sempre é fácil lidar com tantas ideias, pedidos e situações diferentes. Obrigado por tudo que fez durante esses anos e por fazer parte da história do nosso terceirão.</p>
+        <p>À <strong>Natalia Jardim</strong>, nossa vice-diretora, queremos agradecer por nunca deixar de apoiar nossas ideias. Seja nas propostas para o terceirão, nas atividades ou em tantas outras coisas que inventamos ao longo do caminho, você sempre esteve disposta a ouvir e ajudar. Muitas das coisas que vivemos só aconteceram porque tivemos alguém que acreditou nas nossas ideias e nos deu espaço para realizá-las. Obrigado por embarcar em nossas iniciativas e por estar ao nosso lado nessa etapa.</p>
+        <p>E a nossa <strong>Auri Jane</strong>... quem conhece sabe! Aquela que às vezes se fazia de enjoada, que tinha seu jeitinho de reclamar, mas que no final das contas, tinha um coração enorme. Por trás daquele jeito estava uma pessoa que também torcia por nós e que conquistou seu espaço nas nossas lembranças. Nossa Auri, obrigado por cada momento e por esse seu jeito que certamente vai deixar saudade!</p>
+        <p>Ao nosso <strong>Márcio Santa Rosa</strong>, não podemos deixar de agradecer por toda a atenção com nossas documentações. Quantas vezes precisamos de ajuda com algum documento, alguma informação ou orientação? E lá estava você, sempre disposto a resolver. Também esteve presente na nossa preparação para o ENEM, acompanhando e ajudando no que era preciso. Obrigado por nunca medir esforços para nos ajudar e por estar conosco durante essa caminhada.</p>
+        <p>Cada um de vocês participou dessa história de uma maneira diferente. Entre ideias que saíram do papel, documentos, pedidos, conversas e até algumas reclamações, construímos lembranças que vão muito além da rotina escolar.</p>
+        <p><strong>Obrigado por fazerem parte dos nossos dias, por nos ajudarem quando precisamos e por tornarem a nossa passagem pela escola ainda mais especial. Vocês também fazem parte do que estamos levando daqui.</strong></p>
+        <div class="signature">Com carinho,<b>Terceirão 2026</b></div>
+      </article>
+    </section>
+
+    <section id="porteiros" class="page hidden">
+      <div class="section-head"><div class="kicker">Nossa rotina também foi feita disso</div><h2>Aos nossos porteiros</h2><p class="section-sub">Do bom dia na entrada às regras que hoje também viraram lembrança.</p></div>
+      <article class="message">
+        <p>Rafael e Adriano, vocês também fizeram parte dos nossos dias na escola e, com certeza, cada um deixou sua marca na nossa rotina.</p>
+        <p><strong>Adriano</strong>, você sempre foi o mais tranquilo, aquele que dava uma aliviada para o pessoal quando podia e que levava algumas situações de uma forma mais leve. Já o <strong>Rafael</strong>... bom, com você a história era um pouco diferente! Sempre mais exigente, atento às regras e sem deixar muita coisa passar. Kakakak! Mas a verdade é que, mesmo com esses jeitos tão diferentes, sabemos do coração bom que vocês têm.</p>
+        <p>Talvez a gente tenha reclamado de algumas cobranças, tentado escapar de alguma regra ou até feito vocês perderem um pouquinho da paciência, mas tudo isso também faz parte da convivência que construímos. No fim, foram esses pequenos momentos que fizeram vocês se tornarem parte das nossas lembranças do ensino médio.</p>
+        <p><strong>Obrigado por cada bom dia, pelas conversas, pela atenção e por cuidarem da escola e de nós durante esse tempo. Vamos sentir saudade de encontrar vocês na entrada e de cada situação que, hoje, já faz parte da nossa história.</strong></p>
+        <div class="signature">Com carinho,<b>Terceirão 2026</b></div>
+      </article>
+    </section>
+
+    <section id="apoio" class="page hidden">
+      <div class="section-head"><div class="kicker">Por trás de tantos momentos</div><h2>À nossa equipe de apoio</h2><p class="section-sub">Pela ajuda diária, pelo cuidado com os espaços e pela parceria nos eventos.</p></div>
+      <article class="message">
+        <p><strong>Thalhyson e Tia Vitória</strong>, talvez vocês não tenham recebido tantos agradecimentos ao longo do ano, mas saibam que o trabalho de vocês fez parte de muitos momentos que vivemos no terceirão.</p>
+        <p>Thalhyson, nosso famoso <strong>Curada</strong>, obrigado por estar sempre cuidando das nossas salas, organizando a bagunça que a gente deixava e ajudando a manter tudo em ordem. Sabemos que não era uma tarefa fácil, principalmente quando se tratava das nossas turmas! Kakakak. Mas, além de todo esse trabalho, você também esteve presente nos eventos e nas atividades que realizamos durante o ano.</p>
+        <p><strong>Tia Vitória</strong>, mesmo tendo passado um período menor conosco, você conseguiu deixar sua contribuição e participar de momentos que ficarão marcados na nossa história. Obrigado por toda ajuda, pela disposição e por ter feito parte dessa caminhada. Às vezes, não é preciso muito tempo para deixar uma lembrança especial.</p>
+        <p>Também queremos agradecer por toda a ajuda durante as feiras, os eventos e tantos outros momentos em que precisamos de vocês. Enquanto estávamos envolvidos com nossas ideias e atividades, vocês também estavam ali, ajudando para que tudo acontecesse.</p>
+        <p><strong>Obrigado por cuidarem dos nossos espaços, terem paciência com a nossa bagunça e contribuírem para que tantos momentos se tornassem possíveis. O trabalho de vocês também faz parte da história que estamos levando da escola.</strong></p>
+        <div class="signature">Com carinho,<b>Terceirão 2026</b></div>
+      </article>
+    </section>
+
+    <section id="joelma" class="page hidden">
+      <div class="section-head"><div class="kicker">Um carinho muito especial</div><h2>À nossa querida Tia Joelma</h2><p class="section-sub">Por cada refeição, conversa, ajuda e gesto de carinho.</p></div>
+      <article class="message">
+        <p>Ah, Tia Joelma! Sinceramente, não existem palavras suficientes para agradecer por tudo que você representou para nós durante esses anos. Você foi muito mais do que a pessoa que cuidava da nossa alimentação. Foi nossa amiga, alguém com quem podíamos conversar, brincar, pedir ajuda e contar em tantos momentos do dia a dia.</p>
+        <p>Quem nunca chegou perto de você para perguntar: <strong>“Tia, o que é a merenda hoje?”</strong> Kakakak. E como esquecer das vezes em que você nos entregava uma colher, guardava alguma coisa nossa na cozinha ou dava aquele jeitinho de nos ajudar quando precisávamos? São coisas tão simples, mas que hoje percebemos o quanto vão fazer falta.</p>
+        <p>E claro, não podemos deixar de falar da sua comida! Sempre preparada com carinho e que tantas vezes foi motivo para a gente voltar querendo repetir. Você esteve à frente da nossa alimentação, mas também conquistou um lugar especial no coração de cada um de nós.</p>
+        <p>Tia, obrigado por cada prato servido, por cada conversa, por cada ajuda e por todo carinho que sempre teve conosco. Talvez você nem imagine quantas lembranças boas estamos levando, mas pode ter certeza de que muitas delas têm você presente.</p>
+        <p>Agora não teremos mais aquela rotina de chegar à cozinha, perguntar o que tem de merenda ou procurar você para pedir alguma coisa. E é justamente nessas pequenas coisas que vamos sentir sua falta.</p>
+        <p><strong>Obrigado por cuidar tão bem de nós, por alimentar muito mais do que a nossa fome e por ter sido parte tão bonita da nossa história. Você sempre terá um lugar especial nas lembranças do nosso terceirão!</strong></p>
+        <div class="signature">Com muito carinho,<b>Terceirão 2026</b></div>
+      </article>
+    </section>
+    <div class="home-note">Cada pessoa aqui fez parte de um pedaço da nossa caminhada. Obrigado por tudo. <strong>Essa história também tem vocês.</strong></div>
+  </main>
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const pages = document.querySelectorAll('.page');
+    const params = new URLSearchParams(window.location.search);
+    const area = params.get('area');
+    const areas = {
+      professores: 'professores',
+      gestao: 'gestao',
+      porteiros: 'porteiros',
+      apoio: 'apoio',
+      merenda: 'joelma'
+    };
+
+    if (area && areas[area]) {
+      document.body.classList.add('qr-mode');
+      pages.forEach(page => {
+        page.classList.remove('hidden');
+        if (page.id === areas[area]) page.classList.add('area-active');
+      });
+      document.title = 'Homenagem | Terceirão 2026';
+    } else {
+      tabs.forEach(tab => tab.addEventListener('click', () => {
+        tabs.forEach(item => item.classList.toggle('active', item === tab));
+        pages.forEach(page => page.classList.toggle('hidden', page.id !== tab.dataset.page));
+        window.scrollTo({top: document.querySelector('nav').offsetTop, behavior: 'smooth'});
+      }));
+    }
+  </script>
+</body>
+</html>
