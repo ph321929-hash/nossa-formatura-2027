@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b31">
+  <title>Gerador de QR Codes | Terceirão 2026</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #101b31;
+      color: #fbfcfe;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { width: min(1050px, calc(100% - 30px)); margin: auto; }
+    header { padding: 38px 0 25px; border-bottom: 1px solid #ffffff24; }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: -.03em; }
+    header p { color: #c5ccd6; margin: 7px 0 0; }
+    main { padding-top: 22px; }
+    .intro { color: #d4dbe5; max-width: 720px; }
+    .tools { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 12px; }
+    .tools input {
+      flex: 1; min-width: 250px; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid #ffffff38; background: #172641; color: white; font: inherit;
+    }
+    button, .download {
+      border: 0; border-radius: 10px; padding: 11px 15px;
+      background: #e8ebef; color: #101b31; font-weight: 700; cursor: pointer;
+      font: inherit; text-decoration: none; display: inline-block;
+    }
+    button:hover, .download:hover { background: #fff; }
+    .hint { color: #aeb8c8; font-size: .9rem; }
+    #status { min-height: 1.5em; color: #d9e2ef; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; padding: 12px 0 50px;
+    }
+    .card {
+      background: #172641; border: 1px solid #ffffff22; border-radius: 15px;
+      padding: 19px 16px; text-align: center;
+    }
+    .number {
+      color: #aeb8c8; font-size: .75rem; letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .card h2 { font-size: 1.08rem; margin: 4px 0 2px; }
+    .card small { color: #c5ccd6; }
+    .qr {
+      background: white; width: 206px; height: 206px; margin: 16px auto;
+      padding: 8px; border-radius: 8px; display: grid; place-items: center;
+    }
+    .qr img, .qr canvas { max-width: 100%; height: auto; }
+    .download { padding: 9px 13px; font-size: .9rem; }
+    footer { color: #8996aa; font-size: .82rem; padding: 0 0 28px; }
+    @media (max-width: 520px) {
+      .tools input, .tools button { width: 100%; }
+      .qr { width: 200px; height: 200px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Gerador de QR Codes</h1>
+      <p>Terceirão 2026 — The Last Dance</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p class="intro">
+      Aqui estão os cinco códigos das homenagens. Cada QR Code abre diretamente
+      uma área do site, sem mostrar as opções de navegação para outras homenagens.
+    </p>
+
+    <div class="tools">
+      <input id="base" type="url" aria-label="Endereço do site" placeholder="Endereço público do site">
+      <button id="generate" type="button">Atualizar QR Codes</button>
+    </div>
+    <p class="hint">
+      O endereço já está configurado para o GitHub Pages deste projeto.
+      Se mudar o endereço do site, atualize o campo acima e clique no botão.
+    </p>
+    <p class="hint" id="status" aria-live="polite"></p>
+
+    <section class="grid" id="grid" aria-label="QR Codes das homenagens"></section>
+  </main>
+
+  <footer class="wrap">Terceirão 2026 • The Last Dance</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    const areas = [
+      { name: "Professores", area: "professores", description: "Homenagem aos professores" },
+      { name: "Gestão e secretaria", area: "gestao", description: "Homenagem à gestão e secretaria" },
+      { name: "Porteiros", area: "porteiros", description: "Homenagem aos porteiros" },
+      { name: "Equipe de apoio", area: "apoio", description: "Homenagem à equipe de apoio" },
+      { name: "Merenda", area: "merenda", description: "Homenagem à Tia Joelma" }
+    ];
+
+    const defaultBase = "https://ph321929-hash.github.io/nossa-formatura-2027/";
+    const base = document.getElementById("base");
+    const grid = document.getElementById("grid");
+    const status = document.getElementById("status");
+
+    base.value = defaultBase;
+
+    function safeFile(value) {
+      return value.normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+
+    function make() {
+      const root = base.value.trim();
+
+      if (!root) {
+        status.textContent = "Informe o endereço público do site.";
+        return;
+      }
+
+      let parsedRoot;
+      try {
+        parsedRoot = new URL(root);
+      } catch (error) {
+        status.textContent = "O endereço informado não parece válido.";
+        return;
+      }
+
+      if (parsedRoot.protocol !== "https:" && parsedRoot.protocol !== "http:") {
+        status.textContent = "Use um endereço iniciado por https:// ou http://.";
+        return;
+      }
+
+      if (typeof QRCode === "undefined") {
+        status.textContent = "Não foi possível carregar a biblioteca de QR Code. Verifique sua conexão e atualize a página.";
+        return;
+      }
+
+      grid.innerHTML = "";
+      status.textContent = "Gerando os cinco QR Codes...";
+
+      areas.forEach((item, index) => {
+        const url = new URL(parsedRoot.href);
+        url.search = "";
+        url.hash = "";
+        url.searchParams.set("area", item.area);
+
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const number = document.createElement("div");
+        number.className = "number";
+        number.textContent = "Homenagem " + String(index + 1).padStart(2, "0");
+
+        const heading = document.createElement("h2");
+        heading.textContent = item.name;
+
+        const description = document.createElement("small");
+        description.textContent = item.description;
+
+        const qr = document.createElement("div");
+        qr.className = "qr";
+
+        card.append(number, heading, description, qr);
+        grid.appendChild(card);
+
+        new QRCode(qr, {
+          text: url.toString(),
+          width: 190,
+          height: 190,
+          colorDark: "#101b31",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+
+        const download = document.createElement("a");
+        download.className = "download";
+        download.href = "#";
+        download.textContent = "Baixar QR Code";
+
+        download.addEventListener("click", function(event) {
+          event.preventDefault();
+
+          const image = qr.querySelector("img");
+          const canvas = qr.querySelector("canvas");
+          const data = image && image.src
+            ? image.src
+            : (canvas ? canvas.toDataURL("image/png") : null);
+
+          if (!data) {
+            status.textContent = "O QR Code ainda está sendo gerado. Tente novamente.";
+            return;
+          }
+
+          const link = document.createElement("a");
+          link.href = data;
+          link.download = "QR-" + safeFile(item.name) + ".png";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        });
+
+        card.appendChild(download);
+      });
+
+      status.textContent = "Cinco QR Codes gerados. Você pode baixar cada imagem separadamente.";
+    }
+
+    document.getElementById("generate").addEventListener("click", make);
+    make();
+  </script>
+</body>
+</html>
